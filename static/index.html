@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Christmas 2026</title>
+
+  <!-- Graceful optional editorial fonts with instant offline serif/script fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Dancing+Script:wght@500;600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- STRICTLY PROTECTED OPENING SCREEN STYLES -->
+  <link rel="stylesheet" href="opening.css" />
+  <!-- LUXURY CHRISTMAS WONDERLAND STYLES (Active ONLY after entering) -->
+  <link rel="stylesheet" href="christmas.css" />
+  <!-- TOP 3 PLAY-WITH-IT INTERACTIVE EXPERIENCES -->
+  <link rel="stylesheet" href="interactive.css" />
+  <!-- DYNAMIC SANTA, REINDEER & SLEIGH -->
+  <link rel="stylesheet" href="santa.css" />
+  <!-- CINEMA VFX LAYER -->
+  <link rel="stylesheet" href="vfx.css" />
+</head>
+<body>
+  <!-- ======================================================================
+       A. STRICTLY PROTECTED OPENING SCREEN
+       Pure black background · Monochrome stardust · Real couple photo
+       Zero snow, zero Christmas trees, zero Santa, zero festive colors, zero music.
+       ====================================================================== -->
+  <section
+    id="openingScreen"
+    class="opening-screen"
+    aria-label="Opening screen"
+  >
+    <canvas id="openingCanvas" class="opening-canvas" aria-hidden="true"></canvas>
+    <div id="openingHint" class="opening-hint">Move gently across the stars</div>
+    <div class="opening-content">
+      <button id="openingEnterBtn" class="opening-enter-btn" type="button">
+        Step Inside
+      </button>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       B–M. LUXURY CHRISTMAS WONDERLAND
+       Hidden completely until "Enter Our Little Universe" is clicked.
+       ====================================================================== -->
+  <div id="wonderland" class="wonderland" hidden aria-hidden="true">
+    <!-- Lightweight atmospheric layers -->
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-fill" id="scrollProgressFill"></div>
+    </div>
+    <div class="cursor-candle-glow" id="cursorCandleGlow" aria-hidden="true"></div>
+    <canvas id="vfxCanvas" class="vfx-canvas" aria-hidden="true"></canvas>
+    <div class="vfx-god-rays" aria-hidden="true"></div>
+    <div class="vfx-mist-layer" aria-hidden="true"></div>
+    <div id="vfxBokehLayer" class="vfx-bokeh-layer" aria-hidden="true"></div>
+    <div class="vfx-grain" aria-hidden="true"></div>
+    <div class="vfx-vignette" aria-hidden="true"></div>
+    <div class="night-sky-stars" aria-hidden="true"></div>
+    <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
+    <div class="golden-dust-burst" id="giftBurstLayer" aria-hidden="true"></div>
+
+    <!-- Dynamic Santa, Reindeer & Sleigh flying across the starry night sky -->
+    <div id="santaSkyStage" class="santa-sky-stage"></div>
+
+    <!-- Minimal Bottom-Right Action Dock -->
+    <div class="santa-dock">
+      <button type="button" class="santa-summon-btn" id="fireworksBtn" title="Launch golden winter fireworks across the sky">
+        <span aria-hidden="true">&#10023;</span>
+        <span>Fireworks</span>
+      </button>
+      <button type="button" class="santa-summon-btn" id="summonSantaBtn" title="Send Santa soaring across the sky and drop a gift">
+        <span aria-hidden="true">&#10022;</span>
+        <span>Send Santa</span>
+      </button>
+    </div>
+
+    <!-- Floating navigation with fairy light garland -->
+    <header class="site-header" id="siteHeader">
+      <nav class="nav-shell" aria-label="Wonderland sections">
+        <a href="#home" class="nav-brand" aria-label="Home">
+          <span class="nav-brand-star" aria-hidden="true">&#10022;</span>
+        </a>
+        <div class="nav-links" id="navLinks">
+          <a href="#home" class="nav-link is-active">Home</a>
+          <a href="#village-map" class="nav-link">Village</a>
+          <a href="#playlab" class="nav-link">Play</a>
+          <a href="#timeline" class="nav-link">Story</a>
+          <a href="#tree" class="nav-link">Tree</a>
+          <a href="#gallery" class="nav-link">Gallery</a>
+          <a href="#messages" class="nav-link">Messages</a>
+          <a href="#gifts" class="nav-link">Gifts</a>
+          <a href="#voice" class="nav-link">Voice</a>
+          <a href="#songs" class="nav-link">Songs</a>
+          <a href="#letter" class="nav-link">Letter</a>
+        </div>
+        <div class="nav-actions">
+          <button
+            id="chimeToggleBtn"
+            class="motion-toggle"
+            type="button"
+            aria-pressed="false"
+            title="Play gentle optional winter chimes"
+          >
+            <span class="motion-dot chime-dot" aria-hidden="true"></span>
+            <span class="motion-label">Chimes</span>
+          </button>
+          <button
+            id="motionToggleBtn"
+            class="motion-toggle"
+            type="button"
+            aria-pressed="false"
+            title="Toggle reduced motion"
+          >
+            <span class="motion-dot" aria-hidden="true"></span>
+            <span class="motion-label">Motion</span>
+          </button>
+          <button
+            id="mobileMenuBtn"
+            class="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+      <!-- Subtle glowing golden fairy lights garland -->
+      <div class="fairy-garland" aria-hidden="true" id="fairyGarland"></div>
+    </header>
+
+    <main id="wonderlandMain">
+      <!-- E. CHRISTMAS HOMEPAGE HERO -->
+      <section id="home" class="hero-section">
+        <div class="hero-glow hero-glow-left" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow-right" aria-hidden="true"></div>
+
+        <div class="container hero-grid">
+          <div class="hero-copy reveal">
+            <p class="eyebrow">
+              <span class="eyebrow-line"></span>
+              Christmas 2026
+              <span class="eyebrow-line"></span>
+            </p>
+            <h1 class="hero-title">
+              Christmas feels a little more magical when you&rsquo;re part of my world.
+            </h1>
+            <p class="hero-subtitle">
+              Welcome to our little winter wonderland.
+            </p>
+            <p class="hero-lead">
+              A quiet, candlelit scrapbook crafted from our real photographs, late-night WhatsApp conversations, your genuine voice notes, and the warmth you brought into this year.
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="#tree" class="btn btn-gold">
+                <span aria-hidden="true">&#10022;</span> Explore Tree of Memories
+              </a>
+              <a href="#gifts" class="btn btn-ghost">
+                Unwrap Our Gifts
+              </a>
+            </div>
+
+            <div class="hero-stats" id="heroStats" aria-label="Our year in memories">
+              <!-- Populated from genuine data -->
+            </div>
+            <div class="days-counter-pill" id="daysCounterPill" aria-label="Days since our first chat">
+              <span class="days-spark" aria-hidden="true">&#10022;</span>
+              <span id="daysCounterText">Counting our days together...</span>
+            </div>
+          </div>
+
+          <div class="hero-visual reveal" data-parallax="0.06">
+            <!-- Heirloom Gilded Christmas Frame -->
+            <div class="heirloom-frame-wrap">
+              <div class="frame-halo" aria-hidden="true"></div>
+              <div class="heirloom-frame">
+                <span class="frame-corner fc-tl" aria-hidden="true"></span>
+                <span class="frame-corner fc-tr" aria-hidden="true"></span>
+                <span class="frame-corner fc-bl" aria-hidden="true"></span>
+                <span class="frame-corner fc-br" aria-hidden="true"></span>
+                <div class="frame-sprig" aria-hidden="true">
+                  <svg viewBox="0 0 120 46" fill="none">
+                    <path d="M60 34C48 22 28 18 10 22" stroke="#2D6A4F" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M60 34C72 22 92 18 110 22" stroke="#2D6A4F" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M46 26L34 12M36 22L22 10M24 21L14 14M44 27L30 31M74 26L86 12M84 22L98 10M96 21L106 14M76 27L90 31" stroke="#3F8263" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="60" cy="30" r="5" fill="#9E2A3B"/>
+                    <circle cx="52" cy="34" r="4" fill="#722F37"/>
+                    <circle cx="68" cy="34" r="4" fill="#722F37"/>
+                    <circle cx="59" cy="28" r="1.4" fill="#F7F5F0" fill-opacity="0.7"/>
+                    <circle cx="60" cy="14" r="2.2" fill="#D6B56D"/>
+                  </svg>
+                </div>
+                <figure class="heirloom-photo-box">
+                  <img
+                    src="media/photos/warm-evening.jpg"
+                    alt="Nitin and Shreya smiling together in warm golden lights"
+                    class="heirloom-photo"
+                    fetchpriority="high"
+                  />
+                  <figcaption class="heirloom-caption">
+                    <span>Warm Lights &amp; Smiles</span>
+                    <span>&middot; 2026</span>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <!-- Mini wrapped gift previews -->
+              <a href="#gifts" class="hero-mini-gifts" aria-label="Jump to interactive wrapped gifts">
+                <span class="mini-gift mg-burgundy" aria-hidden="true"></span>
+                <span class="mini-gift mg-evergreen" aria-hidden="true"></span>
+                <span class="mini-gift-label">6 gifts waiting under the tree &rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panoramic Snow-Covered Christmas Village Silhouette -->
+        <div class="village-horizon" aria-hidden="true">
+          <svg viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice" class="village-svg">
+            <defs>
+              <linearGradient id="snowRidge" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#141822" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#07090F" stop-opacity="1"/>
+              </linearGradient>
+              <radialGradient id="winGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFDFA0" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#D6B56D" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <!-- Distant snowy hills -->
+            <path d="M0 155 Q190 92 380 142 T790 128 T1180 146 T1440 118 V220 H0 Z" fill="#0D1018" opacity="0.72"/>
+            <path d="M0 176 Q260 128 520 165 T1040 150 T1440 166 V220 H0 Z" fill="url(#snowRidge)"/>
+            <!-- Pine trees left -->
+            <g fill="#0A211A">
+              <polygon points="90,172 110,118 130,172"/><polygon points="95,146 110,104 125,146"/>
+              <polygon points="145,176 168,112 191,176"/><polygon points="150,144 168,94 186,144"/>
+              <polygon points="350,175 370,124 390,175"/>
+              <polygon points="1130,172 1152,115 1174,172"/>
+              <polygon points="1220,174 1244,106 1268,174"/><polygon points="1226,142 1244,88 1262,142"/>
+              <polygon points="1315,176 1335,126 1355,176"/>
+            </g>
+            <!-- Alpine cottages with warm glowing windows -->
+            <g>
+              <rect x="230" y="138" width="54" height="36" fill="#081C16"/>
+              <polygon points="222,140 257,112 292,140" fill="#133128"/>
+              <path d="M222 140 L257 112 L292 140" stroke="#EDE1CE" stroke-width="2.5" stroke-opacity="0.75" fill="none"/>
+              <circle cx="247" cy="154" r="14" fill="url(#winGlow)" class="twinkle-slow"/>
+              <rect x="242" y="149" width="10" height="11" rx="1" fill="#F2CB78"/>
+              <rect x="262" y="149" width="9" height="11" rx="1" fill="#E8BA63"/>
+            </g>
+            <g>
+              <!-- Center-right lit Christmas village chapel -->
+              <rect x="975" y="124" width="66" height="48" fill="#081C16"/>
+              <polygon points="965,126 1008,92 1051,126" fill="#15352B"/>
+              <path d="M965 126 L1008 92 L1051 126" stroke="#F7F5F0" stroke-width="2.6" stroke-opacity="0.78" fill="none"/>
+              <rect x="1032" y="76" width="20" height="52" fill="#081C16"/>
+              <polygon points="1028,78 1042,42 1056,78" fill="#133128"/>
+              <circle cx="1042" cy="39" r="3" fill="#D6B56D" class="twinkle-fast"/>
+              <circle cx="998" cy="144" r="16" fill="url(#winGlow)" class="twinkle-mid"/>
+              <rect x="992" y="138" width="12" height="14" rx="2" fill="#F4CF82"/>
+              <rect x="1012" y="138" width="12" height="14" rx="2" fill="#E8BA63"/>
+            </g>
+            <!-- Soft snowy ground trim -->
+            <path d="M0 176 Q180 165 360 176 T720 173 T1080 177 T1440 169 V220 H0 Z" fill="#10131C"/>
+            <path d="M0 176 Q180 165 360 176 T720 173 T1080 177 T1440 169" stroke="#F7F5F0" stroke-width="1.6" stroke-opacity="0.24" fill="none"/>
+            <!-- Warm distant lantern dots -->
+            <circle cx="315" cy="166" r="2.2" fill="#F4CF82" class="twinkle-fast"/>
+            <circle cx="595" cy="169" r="1.9" fill="#D6B56D" class="twinkle-slow"/>
+            <circle cx="810" cy="165" r="2.1" fill="#F4CF82" class="twinkle-mid"/>
+            <circle cx="1095" cy="168" r="2.3" fill="#D6B56D" class="twinkle-fast"/>
+            <circle cx="1290" cy="171" r="1.8" fill="#F4CF82" class="twinkle-slow"/>
+          </svg>
+        </div>
+      </section>
+
+      <!-- 1. INTERACTIVE CHRISTMAS VILLAGE MAP -->
+      <section id="village-map" class="section village-map-section">
+        <div class="container">
+          <div class="section-header reveal">
+            <p class="eyebrow"><span class="eyebrow-line"></span>Explore Every Corner<span class="eyebrow-line"></span></p>
+            <h2 class="section-title">Click Through Our Snowy Village</h2>
+            <p class="section-subtitle">
+              Skip the scrolling whenever you like &mdash; hover or click any glowing cottage to step straight into that room.
+            </p>
+          </div>
+
+          <div class="village-map-stage reveal">
+            <div class="village-map-sky">
+              <svg viewBox="0 0 1000 510" preserveAspectRatio="xMidYMid slice" class="village-map-svg" aria-hidden="true">
+                <defs>
+                  <radialGradient id="vmMoon" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#FFF5D9" stop-opacity="0.9"/>
+                    <stop offset="32%" stop-color="#D6B56D" stop-opacity="0.28"/>
+                    <stop offset="100%" stop-color="#06080E" stop-opacity="0"/>
+                  </radialGradient>
+                  <radialGradient id="vmAmber" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#FFE49F" stop-opacity="0.88"/>
+                    <stop offset="100%" stop-color="#D6B56D" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <!-- Full winter moon -->
+                <circle cx="805" cy="108" r="105" fill="url(#vmMoon)"/>
+                <circle cx="805" cy="108" r="28" fill="#FFF7DF" opacity="0.9"/>
+                <!-- Subtle distant mountain ridges -->
+                <path d="M0 325 L165 215 L315 295 L495 190 L690 290 L865 205 L1000 285 V510 H0 Z" fill="#0C1018" opacity="0.72"/>
+                <!-- Rolling snow hill -->
+                <path d="M0 365 Q250 300 500 355 T1000 330 V510 H0 Z" fill="#131722"/>
+                <path d="M0 365 Q250 300 500 355 T1000 330" stroke="#F7F5F0" stroke-width="2" stroke-opacity="0.28" fill="none"/>
+                <!-- Winding golden lantern path -->
+                <path d="M120 465 Q300 410 500 440 T885 405" stroke="#D6B56D" stroke-width="2" stroke-dasharray="6 10" stroke-opacity="0.45" fill="none"/>
+                <!-- Landmark 1: Glass Greenhouse (left) -->
+                <g>
+                  <rect x="130" y="292" width="118" height="72" rx="4" fill="#191D2A" stroke="#D6B56D" stroke-opacity="0.55" stroke-width="1.8"/>
+                  <polygon points="122,294 189,246 256,294" fill="#202636" stroke="#F7F5F0" stroke-opacity="0.65" stroke-width="1.8"/>
+                  <circle cx="189" cy="328" r="34" fill="url(#vmAmber)" opacity="0.55" class="twinkle-mid"/>
+                  <rect x="148" y="308" width="22" height="36" fill="#F2CD7C" opacity="0.82"/>
+                  <rect x="178" y="308" width="22" height="36" fill="#E8BB62" opacity="0.82"/>
+                  <rect x="208" y="308" width="22" height="36" fill="#F2CD7C" opacity="0.82"/>
+                </g>
+                <!-- Landmark 2: Winter Post Office (left-center) -->
+                <g>
+                  <rect x="315" y="318" width="84" height="62" fill="#141722"/>
+                  <polygon points="306,320 357,282 408,320" fill="#722F37"/>
+                  <path d="M306 320 L357 282 L408 320" stroke="#F7F5F0" stroke-width="2.4" stroke-opacity="0.78" fill="none"/>
+                  <circle cx="357" cy="348" r="24" fill="url(#vmAmber)" class="twinkle-slow"/>
+                  <rect x="342" y="336" width="14" height="16" fill="#FFE29B"/>
+                  <rect x="364" y="336" width="14" height="16" fill="#F2C872"/>
+                </g>
+                <!-- Landmark 3: Central Glowing Pine Tree -->
+                <g>
+                  <rect x="492" y="362" width="16" height="34" fill="#3B261C"/>
+                  <polygon points="500,282 444,366 556,366" fill="#0E3427"/>
+                  <polygon points="500,242 456,322 544,322" fill="#164B38"/>
+                  <polygon points="500,206 468,274 532,274" fill="#1E5F47"/>
+                  <circle cx="500" cy="198" r="24" fill="url(#vmAmber)" class="twinkle-fast"/>
+                  <polygon points="500,180 504,193 517,194 507,202 510,215 500,207 490,215 493,202 483,194 496,193" fill="#F4DF9F"/>
+                  <circle cx="484" cy="296" r="3.5" fill="#FFE8A8" class="twinkle-fast"/>
+                  <circle cx="516" cy="312" r="3.2" fill="#9E2A3B"/>
+                  <circle cx="476" cy="342" r="3.6" fill="#D6B56D" class="twinkle-mid"/>
+                  <circle cx="524" cy="348" r="3.4" fill="#FFE8A8" class="twinkle-slow"/>
+                </g>
+                <!-- Landmark 4: Gift Workshop (right-center) -->
+                <g>
+                  <rect x="615" y="308" width="96" height="66" fill="#141722"/>
+                  <polygon points="605,310 663,270 721,310" fill="#1E2332"/>
+                  <path d="M605 310 L663 270 L721 310" stroke="#F7F5F0" stroke-width="2.5" stroke-opacity="0.75" fill="none"/>
+                  <circle cx="663" cy="342" r="28" fill="url(#vmAmber)" class="twinkle-mid"/>
+                  <rect x="636" y="328" width="16" height="18" fill="#F4CF82"/>
+                  <rect x="672" y="328" width="16" height="18" fill="#E8BA63"/>
+                </g>
+                <!-- Landmark 5: Candlelight Cottage (far right) -->
+                <g>
+                  <rect x="780" y="294" width="102" height="72" fill="#141824"/>
+                  <polygon points="768,296 831,252 894,296" fill="#5D242C"/>
+                  <path d="M768 296 L831 252 L894 296" stroke="#F7F5F0" stroke-width="2.6" stroke-opacity="0.82" fill="none"/>
+                  <circle cx="831" cy="332" r="30" fill="url(#vmAmber)" class="twinkle-slow"/>
+                  <rect x="802" y="316" width="18" height="20" rx="2" fill="#FFE29B"/>
+                  <rect x="842" y="316" width="18" height="20" rx="2" fill="#F2C872"/>
+                </g>
+                <!-- Decorative background pines -->
+                <g fill="#081E17">
+                  <polygon points="48,370 72,298 96,370"/>
+                  <polygon points="274,368 290,322 306,368"/>
+                  <polygon points="570,368 588,312 606,368"/>
+                  <polygon points="736,366 752,316 768,366"/>
+                  <polygon points="914,368 940,292 966,368"/>
+                </g>
+                <!-- Soft twinkling village snow stars -->
+                <circle cx="160" cy="74" r="2" fill="#F7F5F0" class="twinkle-slow"/>
+                <circle cx="340" cy="96" r="1.8" fill="#D6B56D" class="twinkle-fast"/>
+                <circle cx="520" cy="64" r="2.2" fill="#F7F5F0" class="twinkle-mid"/>
+                <circle cx="660" cy="112" r="1.8" fill="#D6B56D" class="twinkle-slow"/>
+              </svg>
+
+              <!-- Interactive clickable hotspot pills -->
+              <button type="button" class="village-landmark" data-place="greenhouse" style="left:19%;top:43%;" aria-pressed="false">
+                <span class="landmark-dot" aria-hidden="true"></span>
+                <span class="landmark-name">Greenhouse</span>
+              </button>
+              <button type="button" class="village-landmark" data-place="postoffice" style="left:36%;top:50%;" aria-pressed="false">
+                <span class="landmark-dot" aria-hidden="true"></span>
+                <span class="landmark-name">Post Office</span>
+              </button>
+              <button type="button" class="village-landmark is-active" data-place="tree" style="left:50%;top:31%;" aria-pressed="true">
+                <span class="landmark-dot" aria-hidden="true"></span>
+                <span class="landmark-name">Glowing Pine</span>
+              </button>
+              <button type="button" class="village-landmark" data-place="workshop" style="left:66%;top:47%;" aria-pressed="false">
+                <span class="landmark-dot" aria-hidden="true"></span>
+                <span class="landmark-name">Gift Workshop</span>
+              </button>
+              <button type="button" class="village-landmark" data-place="cottage" style="left:83%;top:44%;" aria-pressed="false">
+                <span class="landmark-dot" aria-hidden="true"></span>
+                <span class="landmark-name">Letter Cottage</span>
+              </button>
+            </div>
+
+            <div class="village-info-bar">
+              <div class="village-info-copy">
+                <span class="village-info-tag" id="villageInfoTag">Village Square</span>
+                <h3 class="village-info-title" id="villageInfoTitle">The Glowing Pine</h3>
+                <p class="village-info-desc" id="villageInfoDesc">
+                  Twelve illuminated ornaments hang among the boughs &mdash; click each one for a real photo, exact message, date, and voice note.
+                </p>
+              </div>
+              <a href="#tree" class="btn btn-gold btn-sm" id="villageInfoJump">Visit the Tree &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2 & 3. PLAYFUL INTERACTIVE LAB: SHAKEABLE SNOW GLOBE & SCRATCH-OFF GOLD FOIL -->
+      <section id="playlab" class="section playlab-section">
+        <div class="container">
+          <div class="section-header reveal">
+            <p class="eyebrow"><span class="eyebrow-line"></span>Touch, Shake &amp; Reveal<span class="eyebrow-line"></span></p>
+            <h2 class="section-title">Shake the Snow &amp; Scratch the Gold</h2>
+            <p class="section-subtitle">
+              Two playful keepsakes made to be touched &mdash; shake the glass globe for a swirling memory storm, or scratch away the champagne-gold foil with your mouse or finger.
+            </p>
+          </div>
+
+          <!-- 2. Shakeable Glass Snow Globe -->
+          <div class="snowglobe-layout reveal">
+            <div class="globe-assembly" id="globeAssembly" title="Click or drag quickly to shake the snow globe">
+              <div class="globe-sphere" id="globeSphere">
+                <img id="globePhoto" class="globe-photo" src="media/photos/warm-evening.jpg" alt="Memory inside the snow globe" />
+                <canvas id="globeSnowCanvas" class="globe-snow-canvas"></canvas>
+                <div class="globe-glass-shine" aria-hidden="true"></div>
+              </div>
+              <div class="globe-base-pedestal" aria-hidden="true">
+                <span class="globe-plaque">Winter 2026</span>
+              </div>
+            </div>
+
+            <div class="globe-story-card">
+              <span class="badge-gold">Interactive Snow Globe</span>
+              <h3 class="globe-memory-title" id="globeMemoryTitle">Warm Lights &amp; Smiles</h3>
+              <p class="globe-memory-date" id="globeMemoryDate">2026</p>
+              <blockquote class="globe-memory-quote" id="globeMemoryQuote">
+                Shake the glass dome to swirl up a snowstorm and reveal another real memory.
+              </blockquote>
+              <div class="globe-actions">
+                <button type="button" class="btn btn-gold" id="shakeGlobeBtn">
+                  &#10052; Shake the Globe
+                </button>
+                <button type="button" class="btn btn-ghost btn-sm" id="globeViewBtn">
+                  Peek Next
+                </button>
+              </div>
+              <p class="globe-hint">Tip: Click, drag sideways across the glass, or gently shake your phone.</p>
+            </div>
+          </div>
+
+          <!-- 3. Scratch-Off Champagne-Gold Foil Cards -->
+          <div class="scratch-block reveal">
+            <div class="scratch-block-header">
+              <p class="eyebrow"><span class="eyebrow-line"></span>Hidden Keepsakes<span class="eyebrow-line"></span></p>
+              <h3 class="scratch-block-title">Scratch-Off Gold Foil Cards</h3>
+              <p class="section-subtitle" style="margin-top:0;">
+                Drag your cursor or finger across each shiny card to uncover a secret photo, real chat quote, and original voice recording underneath.
+              </p>
+            </div>
+            <div class="scratch-grid" id="scratchGrid"></div>
+            <div class="scratch-actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="refoilCardsBtn">
+                Re-foil All Cards
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GLOWING STORY TIMELINE -->
+      <section id="timeline" class="section timeline-section">
+        <div class="container">
+          <div class="section-header reveal">
+            <p class="eyebrow"><span class="eyebrow-line"></span>Aug 31 &ndash; Dec 25, 2026<span class="eyebrow-line"></span></p>
+            <h2 class="section-title">How This Year Unfolded</h2>
+            <p class="section-subtitle">
+              Every chapter, from our very first message to this Christmas morning &mdash; strung together along a quiet thread of gold.
+            </p>
+          </div>
+          <div class="timeline-track" id="timelineTrack"></div>
+        </div>
+      </section>
+
+      <!-- K. CHRISTMAS TREE OF MEMORIES -->
+      <section id="tree" class="section tree-section">
+        <div class="container">
+          <div class="section-header reveal">
+            <p class="eyebrow"><span class="eyebrow-line"></span>Central Attraction<span class="eyebrow-line"></span></p>
+            <h2 class="section-title">The Christmas Tree of Memories</h2>
+            <p class="section-subtitle">
+              Twelve glowing ornaments hang among the pine branches. Click any bauble to uncover a real photograph, exact conversation, special date, and one of Shreya&rsquo;s original voice notes.
+            </p>
+          </div>
+
+          <div class="tree-stage">
+            <div class="tree-canvas-wrap reveal">
+              <div class="tree-aura" aria-hidden="true"></div>
+              <div class="tree-svg-container" id="memoryTreeContainer">
+                <!-- Luxury layered SVG Christmas tree -->
+                <svg viewBox="0 0 420 500" class="memory-tree-svg" role="img" aria-label="Interactive Christmas Tree decorated with 12 memory ornaments">
+                  <defs>
+                    <linearGradient id="pineGrad1" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#1E5A44"/>
+                      <stop offset="100%" stop-color="#0D2C22"/>
+                    </linearGradient>
+                    <linearGradient id="pineGrad2" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#1A4D3B"/>
+                      <stop offset="100%" stop-color="#092119"/>
+                    </linearGradient>
+                    <linearGradient id="starGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#FFF4CC"/>
+                      <stop offset="50%" stop-color="#D6B56D"/>
+                      <stop offset="100%" stop-color="#9A7631"/>
+                    </linearGradient>
+                    <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#FFE69D" stop-opacity="0.72"/>
+                      <stop offset="100%" stop-color="#D6B56D" stop-opacity="0"/>
+                    </radialGradient>
+                    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+                      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                      <feMerge>
+                        <feMergeNode in="blur"/>
+                        <feMergeNode in="SourceGraphic"/>
+                      </feMerge>
+                    </filter>
+                  </defs>
+
+                  <!-- Soft snow mound at tree base -->
+                  <ellipse cx="210" cy="458" rx="145" ry="22" fill="#EDE1CE" opacity="0.14"/>
+                  <ellipse cx="210" cy="456" rx="112" ry="13" fill="#F7F5F0" opacity="0.18"/>
+
+                  <!-- Trunk -->
+                  <rect x="190" y="405" width="40" height="52" rx="4" fill="#3B261C"/>
+                  <rect x="190" y="405" width="12" height="52" rx="3" fill="#4E3427" opacity="0.55"/>
+
+                  <!-- Multi-tier lush pine boughs -->
+                  <path d="M210 302 C140 338 82 372 52 414 Q115 404 148 416 Q180 400 210 418 Q240 400 272 416 Q305 404 368 414 C338 372 280 338 210 302 Z" fill="url(#pineGrad2)"/>
+                  <path d="M210 232 C148 268 100 300 72 344 Q130 334 162 346 Q188 332 210 348 Q232 332 258 346 Q290 334 348 344 C320 300 272 268 210 232 Z" fill="url(#pineGrad1)"/>
+                  <path d="M210 165 C158 198 122 232 98 274 Q146 264 176 276 Q196 262 210 278 Q224 262 244 276 Q274 264 322 274 C298 232 262 198 210 165 Z" fill="url(#pineGrad2)"/>
+                  <path d="M210 105 C172 136 144 168 124 206 Q162 198 186 208 Q200 196 210 210 Q220 196 234 208 Q258 198 296 206 C276 168 248 136 210 105 Z" fill="url(#pineGrad1)"/>
+                  <path d="M210 56 C185 84 166 112 150 144 Q178 136 196 146 Q205 138 210 148 Q215 138 224 146 Q242 136 270 144 C254 112 235 84 210 56 Z" fill="#23654D"/>
+
+                  <!-- Delicate snow dusting along branch tips -->
+                  <path d="M150 144 Q178 136 196 146" stroke="#F7F5F0" stroke-width="2" stroke-opacity="0.34" fill="none" stroke-linecap="round"/>
+                  <path d="M224 146 Q242 136 270 144" stroke="#F7F5F0" stroke-width="2" stroke-opacity="0.34" fill="none" stroke-linecap="round"/>
+                  <path d="M124 206 Q162 198 186 208" stroke="#F7F5F0" stroke-width="2" stroke-opacity="0.28" fill="none" stroke-linecap="round"/>
+                  <path d="M234 208 Q258 198 296 206" stroke="#F7F5F0" stroke-width="2" stroke-opacity="0.28" fill="none" stroke-linecap="round"/>
+                  <path d="M98 274 Q146 264 176 276" stroke="#F7F5F0" stroke-width="2.2" stroke-opacity="0.25" fill="none" stroke-linecap="round"/>
+                  <path d="M244 276 Q274 264 322 274" stroke="#F7F5F0" stroke-width="2.2" stroke-opacity="0.25" fill="none" stroke-linecap="round"/>
+                  <path d="M72 344 Q130 334 162 346" stroke="#F7F5F0" stroke-width="2.2" stroke-opacity="0.22" fill="none" stroke-linecap="round"/>
+                  <path d="M258 346 Q290 334 348 344" stroke="#F7F5F0" stroke-width="2.2" stroke-opacity="0.22" fill="none" stroke-linecap="round"/>
+
+                  <!-- Draped golden fairy light garlands -->
+                  <g fill="none" stroke="#D6B56D" stroke-width="1.3" stroke-opacity="0.62">
+                    <path d="M168 134 Q212 162 256 132"/>
+                    <path d="M140 196 Q210 236 284 190"/>
+                    <path d="M114 266 Q212 314 310 258"/>
+                    <path d="M84 336 Q212 392 338 328"/>
+                    <path d="M62 400 Q212 438 358 394"/>
+                  </g>
+
+                  <!-- Twinkling micro fairy lights -->
+                  <g filter="url(#softGlow)">
+                    <circle cx="182" cy="144" r="2.8" fill="#FFE6A3" class="twinkle-fast"/>
+                    <circle cx="212" cy="149" r="3.0" fill="#FFF1C9" class="twinkle-mid"/>
+                    <circle cx="242" cy="140" r="2.7" fill="#FFE6A3" class="twinkle-slow"/>
+                    <circle cx="160" cy="208" r="2.8" fill="#FFF1C9" class="twinkle-mid"/>
+                    <circle cx="195" cy="218" r="3.2" fill="#FFE6A3" class="twinkle-fast"/>
+                    <circle cx="235" cy="214" r="2.8" fill="#FFF1C9" class="twinkle-slow"/>
+                    <circle cx="268" cy="199" r="2.9" fill="#FFE6A3" class="twinkle-fast"/>
+                    <circle cx="136" cy="280" r="3.0" fill="#FFE6A3" class="twinkle-slow"/>
+                    <circle cx="176" cy="292" r="3.2" fill="#FFF1C9" class="twinkle-fast"/>
+                    <circle cx="226" cy="291" r="3.0" fill="#FFE6A3" class="twinkle-mid"/>
+                    <circle cx="272" cy="279" r="3.2" fill="#FFF1C9" class="twinkle-slow"/>
+                    <circle cx="110" cy="350" r="3.1" fill="#FFF1C9" class="twinkle-fast"/>
+                    <circle cx="158" cy="364" r="3.3" fill="#FFE6A3" class="twinkle-mid"/>
+                    <circle cx="215" cy="368" r="3.1" fill="#FFF1C9" class="twinkle-slow"/>
+                    <circle cx="268" cy="358" r="3.2" fill="#FFE6A3" class="twinkle-fast"/>
+                    <circle cx="316" cy="342" r="2.9" fill="#FFF1C9" class="twinkle-mid"/>
+                    <circle cx="96" cy="407" r="2.9" fill="#FFE6A3" class="twinkle-mid"/>
+                    <circle cx="164" cy="418" r="3.2" fill="#FFF1C9" class="twinkle-fast"/>
+                    <circle cx="250" cy="416" r="3.0" fill="#FFE6A3" class="twinkle-slow"/>
+                    <circle cx="322" cy="404" r="2.8" fill="#FFF1C9" class="twinkle-fast"/>
+                  </g>
+
+                  <!-- Wrapped gifts resting under the tree -->
+                  <g>
+                    <rect x="116" y="424" width="46" height="34" rx="3" fill="#722F37"/>
+                    <rect x="136" y="424" width="7" height="34" fill="#D6B56D"/>
+                    <rect x="116" y="438" width="46" height="6" fill="#D6B56D"/>
+                    <rect x="262" y="418" width="52" height="40" rx="3" fill="#184738"/>
+                    <rect x="284" y="418" width="8" height="40" fill="#D6B56D"/>
+                    <rect x="262" y="434" width="52" height="6" fill="#D6B56D"/>
+                    <rect x="228" y="432" width="38" height="28" rx="3" fill="#C8D1D5"/>
+                    <rect x="244" y="432" width="6" height="28" fill="#722F37"/>
+                    <rect x="228" y="443" width="38" height="5" fill="#722F37"/>
+                  </g>
+
+                  <!-- Topper Star -->
+                  <circle cx="210" cy="46" r="38" fill="url(#starGlow)" class="twinkle-slow"/>
+                  <polygon
+                    points="210,16 218,36 240,38 223,51 228,72 210,60 192,72 197,51 180,38 202,36"
+                    fill="url(#starGrad)"
+                    filter="url(#softGlow)"
+                  />
+                </svg>
+
+                <!-- 12 interactive ornament buttons positioned by JS over the SVG -->
+                <div id="treeOrnamentsLayer" class="tree-ornaments-layer"></div>
+              </div>
+              <p class="tree-hint">Click any glowing ornament &#10022;</p>
+            </div>
+
+            <!-- Selected Ornament Showcase Panel -->
+            <aside class="ornament-panel reveal" id="ornamentPanel" aria-live="polite">
+              <!-- Dynamically rendered by christmas.js -->
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- F. CHRISTMAS MEMORY GALLERY -->
+      <section id="gallery" class="section gallery-section">
+        <div class="container">
+          <div class="section-header reveal">
+            <p class="eyebrow"><span class="eyebrow-line"></span>Christmas Scrapbook<span class="eyebrow-line"></span></p>
+            <h2 class="section-title">Frames Wrapped in Winter Light</h2>
+            <p class="section-subtitle">
+              All 19 original photographs, preserved inside golden Polaroids, hanging glass ornaments, and an interactive card deck you can flip through by hand.
+            </p>
+          </div>
+
+          <!-- Hanging Ornament Miniature Photo Garland -->
+          <div class="ornament-garland-wrap reveal">
+            <p class="mini-section-label">Hanging Photo Ornaments</p>
+            <div class="ornament-wire" aria-hidden="true"></div>
+            <div class="photo-ornaments-row" id="photoOrnamentsRow"></div>
+          </div>
+
+          <!-- Category filter bar + unique view mode switcher -->
+          <div class="gallery-toolbar reveal">
+            <div class="filter-bar" role="tablist" aria-label="Filter photographs">
+              <button class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true">All 19 Memories</button>
+              <button class="filter-pill" data-filter="us" role="tab" aria-selected="false">Us Together</button>
+              <button class="filter-pill" data-filter="portraits" role="tab" aria-selected="false">Portraits</button>
+              <button class="filter-pill" data-filter="moments" role="tab" aria-selected="false">Quiet Moments</button>
+            </div>
+            <div class="view-mode-switch" role="group" aria-label="Gallery layout">
+              <button type="button" class="view-mode-btn is-active" data-view="wall">Scrapbook Wall</button>
+              <button type="button" class="view-mode-btn" data-view="deck">Card Stack</button>
+            </div>
+          </div>
+
+          <!-- Polaroid Wall + Surprise Photo Gift Boxes -->
+          <div class="polaroid-wall" id="polaroidWall"></div>
+
+          <!-- Unique Interactive Card Stack Deck -->
+          <div class="card-stack-wrap" id="cardStackWrap" hidden>
+            <div class="card-stack-stage" id="cardStackStage" aria-live="polite"></div>
+            <div class="card-stack-controls">
+              <button type="button" class="btn btn-ghost btn-sm" id="deckPrevBtn">&larr; Previous</button>
+              <span class="deck-counter" id="deckCounter">1 / 19</span>
+              <button type="button" class="btn btn-gold btn-sm" id="deckNextBtn">Next Card &rarr;</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="deckShuffleBtn">&#10022; Shuffle</button>
+            </div>
+            <p class="deck-hint">Drag or swipe the top Polaroid to peel it to the back of the stack.</p>
+          </div>
+
+          <!-- Genuine Video Moments from WhatsApp -->
+          <div class="video-moments-block reveal">
+            <p class="mini-section-label">Little Video Moments</p>
+            <p class="video-moments-sub">Five genuine short clips saved from our real chat &mdash; click any frame to watch.</p>
+            <div class="video-grid" id="videoGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- G. CHRISTMAS WHATSAPP MEMORIES -->
+      <section id="messages" class="section messages-section">
+        <div class="container">
+          <div class="section-header reveal">
+            <p class="eyebrow"><span class="eyebrow-line"></span>Original Conversations<span class="eyebrow-line"></span></p>
+            <h2 class="section-title">Little Messages, Big Memories.</h2>
+            <p class="section-subtitle">
+              Exact, untouched words and timestamps from our real WhatsApp chat &mdash; wrapped like keepsakes beneath the tree.
+            </p>
+          </div>
+
+          <!-- Random Christmas Memory feature -->
+          <div class="random-memory-box reveal">
+            <div class="random-memory-meta">
+              <span class="badge-gold">Random Christmas Memory</span>
+              <span id="randomMemoryDate" class="random-memory-date">From our chat</span>
+            </div>
+            <blockquote id="randomMemoryQuote" class="random-memory-quote">
+              Tap the button below to draw a genuine word or moment straight from our conversations.
+            </blockquote>
+            <div class="random-memory-footer">
+              <span id="randomMemorySender" class="random-memory-sender">&mdash; From our chat</span>
+              <button id="randomMemoryBtn" class="btn btn-gold btn-sm" type="button">
+                &#10022; Draw a Memory
+              </button>
+            </div>
+          </div>
+
+          <!-- Gift-like Conversation Cards -->
+          <div class="convo-grid" id="convoGrid"></div>
+        </div>
+      </section>
+
+      <!-- J. INTERACTIVE CHRISTMAS GIFTS -->
+      <section id="gifts" class="section gifts-section">
+        <div class="container">
+          <div class="section-header reveal">
+            <p class="eyebrow"><span class="eyebrow-line"></span>Wrapped With Care<span class="eyebrow-line"></span></p>
+            <h2 class="section-title">Six Little Gifts Waiting for You</h2>
+            <p class="section-subtitle">
+              Every ribbon hides something genuinely ours. Tap any box to unwrap it and reveal what&rsquo;s inside.
+            </p>
+          </div>
+
+          <div class="gifts-grid" id="giftsGrid"></div>
+
+          <div class="gifts-actions">
+            <button id="rewrapGiftsBtn" class="btn btn-ghost btn-sm" type="button">
+              Re-wrap All Gifts
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- H. CHRISTMAS VOICE STUDIO -->
+      <section id="voice" class="section voice-section">
+        <div class="container">
+          <div class="section-header reveal">
+            <p class="eyebrow"><span class="eyebrow-line"></span>Original Uploaded Recordings<span class="eyebrow-line"></span></p>
+            <h2 class="section-title">Your Voice, My Favourite Christmas Melody.</h2>
+            <p class="section-subtitle">
+              Twelve genuine voice recordings sent by Shreya between September and November 2026 &mdash; untouched, authentic, and never generated.
+            </p>
+          </div>
+
+          <!-- Active Golden Waveform Player & "Hear Her Voice" Hero Trigger -->
+          <div class="voice-studio-hero reveal">
+            <div class="voice-now-playing">
+              <div>
+                <p class="voice-kicker" id="voiceKicker">Original WhatsApp Voice Note</p>
+                <h3 class="voice-current-title" id="voiceCurrentTitle">Press &ldquo;Hear Her Voice&rdquo; to begin</h3>
+                <p class="voice-current-meta" id="voiceCurrentMeta">Select any cassette below or let fate pick one.</p>
+              </div>
+              <button id="hearHerVoiceBtn" class="btn btn-gold btn-hear-voice" type="button">
+                <span class="hear-icon" aria-hidden="true">&#9834;</span>
+                <span>Hear Her Voice</span>
+              </button>
+            </div>
+
+            <div class="waveform-wrap">
+              <canvas id="voiceWaveformCanvas" class="waveform-canvas" width="900" height="110" aria-label="Golden audio waveform visualizer"></canvas>
+            </div>
+
+            <div class="voice-transport">
+              <button id="voicePlayPauseBtn" class="transport-circle" type="button" aria-label="Play or pause voice recording">
+                &#9654;
+              </button>
+              <span id="voiceTimeNow" class="time-mono">0:00</span>
+              <input id="voiceSeek" class="gold-range" type="range" min="0" max="100" value="0" aria-label="Seek voice note" />
+              <span id="voiceTimeTotal" class="time-mono">0:00</span>
+              <button id="voiceStopBtn" class="btn-icon-text" type="button" aria-label="Stop playback">Stop</button>
+            </div>
+            <audio id="voiceAudio" preload="metadata"></audio>
+          </div>
+
+          <!-- Cassette-style recording cards -->
+          <div class="cassette-grid" id="cassetteGrid"></div>
+        </div>
+      </section>
+
+      <!-- I. CHRISTMAS SOUNDTRACK -->
+      <section id="songs" class="section songs-section">
+        <div class="container">
+          <div class="section-header reveal">
+            <p class="eyebrow"><span class="eyebrow-line"></span>Under the Fairy Lights<span class="eyebrow-line"></span></p>
+            <h2 class="section-title">Songs Beneath the Christmas Lights.</h2>
+            <p class="section-subtitle">
+              Our featured song and the melodies we shared &mdash; never auto-playing, always calm and unhurried.
+            </p>
+          </div>
+
+          <!-- Featured YouTube Song Card -->
+          <div class="featured-song-card reveal" id="featuredSongCard">
+            <span class="frame-corner fc-tl" aria-hidden="true"></span>
+            <span class="frame-corner fc-tr" aria-hidden="true"></span>
+            <span class="frame-corner fc-bl" aria-hidden="true"></span>
+            <span class="frame-corner fc-br" aria-hidden="true"></span>
+            <div class="featured-song-meta">
+              <div>
+                <p class="song-badge">&#10022; Featured Song</p>
+                <h3 class="featured-song-title" id="featuredSongTitle">Chalray Chalray Waal (Tu Sanwal Phul Kasturi)</h3>
+                <p class="song-artist" id="featuredSongArtist">Irfan Idrisi &amp; Ali &middot; Lyrics by Saleem Bismil</p>
+              </div>
+              <a
+                id="featuredSongLink"
+                class="btn btn-gold btn-sm"
+                href="https://youtu.be/bre-QnYA0bY"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open on YouTube &nearr;
+              </a>
+            </div>
+            <div class="featured-embed-frame">
+              <iframe
+                id="featuredSongIframe"
+                src="https://www.youtube-nocookie.com/embed/bre-QnYA0bY?rel=0&modestbranding=1"
+                title="Chalray Chalray Waal — Featured Song"
+                loading="lazy"
+                allow="encrypted-media; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <p class="featured-embed-note">
+              Press play whenever you&rsquo;re ready. (If YouTube playback is blocked offline, use the &ldquo;Open on YouTube&rdquo; button above.)
+            </p>
+          </div>
+
+          <!-- Shared songs from real WhatsApp chat -->
+          <div class="shared-songs-showcase reveal">
+            <div class="shared-links-box">
+              <h4 class="shared-heading">Songs Shared in Our Chat</h4>
+              <p class="shared-note">Real YouTube links you two sent each other between September and November 2026:</p>
+              <ul class="shared-links-grid" id="sharedLinksList"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- L. CHRISTMAS LETTER -->
+      <section id="letter" class="section letter-section">
+        <div class="container">
+          <div class="section-header reveal">
+            <p class="eyebrow"><span class="eyebrow-line"></span>Sealed in Champagne Gold<span class="eyebrow-line"></span></p>
+            <h2 class="section-title">One Little Christmas Letter for You.</h2>
+            <p class="section-subtitle">
+              Tap the wax seal to open the envelope and unfold your personal letter space. Nothing is invented here &mdash; write your own true words whenever you&rsquo;re ready.
+            </p>
+          </div>
+
+          <div class="envelope-stage reveal">
+            <div class="envelope-wrap" id="envelopeWrap">
+              <div class="envelope-body" role="region" aria-label="Christmas letter envelope">
+                <div class="envelope-back"></div>
+
+                <!-- Unfolding Letter Paper -->
+                <article class="letter-paper" id="letterPaper" aria-hidden="true">
+                  <div class="letter-paper-inner">
+                    <div class="letter-top-ornament" aria-hidden="true">&#10022; &middot; &#10052; &middot; &#10022;</div>
+                    <p class="letter-date-line">December 25, 2026</p>
+                    <p class="letter-greeting">Dear Shreya,</p>
+
+                    <div id="letterDisplay" class="letter-handwritten-body"></div>
+
+                    <textarea
+                      id="letterEditor"
+                      class="letter-editor"
+                      rows="8"
+                      placeholder="Write your real, personal Christmas letter to Shreya here. It saves privately in this browser on your device..."
+                      hidden
+                    ></textarea>
+
+                    <div class="letter-signoff-row">
+                      <span class="letter-signoff">With all my warmth,</span>
+                      <span class="letter-signature">Nitin</span>
+                    </div>
+
+                    <div class="letter-toolbar">
+                      <button id="editLetterBtn" class="btn btn-burgundy btn-sm" type="button">
+                        Write / Edit Letter
+                      </button>
+                      <button id="saveLetterBtn" class="btn btn-gold btn-sm" type="button" hidden>
+                        Save Privately
+                      </button>
+                      <button id="downloadLetterBtn" class="btn btn-ghost-dark btn-sm" type="button">
+                        Download .txt
+                      </button>
+                      <button id="closeEnvelopeBtn" class="btn btn-ghost-dark btn-sm" type="button">
+                        Fold &amp; Seal Envelope
+                      </button>
+                    </div>
+                    <p id="letterStatus" class="letter-status" aria-live="polite"></p>
+                  </div>
+                </article>
+
+                <div class="envelope-front"></div>
+                <div class="envelope-flap"></div>
+
+                <!-- Golden Burgundy Wax Seal Button -->
+                <button
+                  id="waxSealBtn"
+                  class="wax-seal-btn"
+                  type="button"
+                  aria-label="Break the wax seal and open the Christmas letter"
+                >
+                  <span class="wax-seal-ring">
+                    <span class="wax-initials" aria-hidden="true">&#10022;</span>
+                  </span>
+                  <span class="wax-cta">Tap to open</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- M. FINAL CHRISTMAS EXPERIENCE -->
+      <section id="finale" class="section finale-section">
+        <div class="finale-sky-glow" aria-hidden="true"></div>
+        <div class="container finale-content reveal">
+          <div class="finale-tree-mini" aria-hidden="true">
+            <svg viewBox="0 0 180 220" width="136" height="166">
+              <defs>
+                <radialGradient id="finGlow" cx="50%" cy="30%" r="55%">
+                  <stop offset="0%" stop-color="#FFE6A3" stop-opacity="0.5"/>
+                  <stop offset="100%" stop-color="#07090F" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <circle cx="90" cy="70" r="72" fill="url(#finGlow)"/>
+              <rect x="82" y="182" width="16" height="24" rx="2" fill="#3B261C"/>
+              <polygon points="90,110 26,184 154,184" fill="#0F3528"/>
+              <polygon points="90,74 38,144 142,144" fill="#164A37"/>
+              <polygon points="90,38 52,102 128,102" fill="#1E5F47"/>
+              <circle cx="72" cy="154" r="2.8" fill="#FFE6A3" class="twinkle-fast"/>
+              <circle cx="106" cy="160" r="2.5" fill="#F7F5F0" class="twinkle-mid"/>
+              <circle cx="92" cy="126" r="2.8" fill="#D6B56D" class="twinkle-slow"/>
+              <circle cx="68" cy="118" r="2.3" fill="#9E2A3B"/>
+              <circle cx="110" cy="128" r="2.4" fill="#FFE6A3" class="twinkle-fast"/>
+              <circle cx="88" cy="84" r="2.6" fill="#FFE6A3" class="twinkle-mid"/>
+              <polygon points="90,16 94,28 106,29 97,36 99,48 90,41 81,48 83,36 74,29 86,28" fill="#D6B56D"/>
+            </svg>
+          </div>
+
+          <div class="finale-photo-frame">
+            <img
+              src="media/photos/christmas-morning.jpg"
+              alt="Nitin and Shreya on Christmas morning, December 25, 2026"
+            />
+            <span class="finale-photo-date">Christmas Morning &middot; 25 Dec 2026</span>
+          </div>
+
+          <div class="finale-letter-card">
+            <p class="finale-line-main">
+              &ldquo;If I could ask Santa for just one thing, it would be to collect a million more memories with you.&rdquo;
+            </p>
+          </div>
+
+          <div class="finale-footer">
+            <button id="replayOpeningBtn" class="btn btn-ghost btn-sm" type="button">
+              &#10023; Replay Opening
+            </button>
+            <p class="privacy-note">
+              Kept completely private &amp; local &middot; Zero uploads, zero tracking, zero invented memories.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Accessible Photo Lightbox Dialog -->
+    <dialog id="lightboxDialog" class="luxury-dialog lightbox-dialog" aria-label="Photograph preview">
+      <button class="dialog-close" data-close-dialog="lightboxDialog" aria-label="Close photograph">&times;</button>
+      <div class="lightbox-inner">
+        <button id="lightboxPrev" class="lightbox-nav lightbox-prev" type="button" aria-label="Previous photo">&lsaquo;</button>
+        <figure class="lightbox-figure">
+          <img id="lightboxImg" src="" alt="" />
+          <figcaption class="lightbox-meta">
+            <span id="lightboxDate" class="lightbox-date"></span>
+            <h3 id="lightboxTitle"></h3>
+            <p id="lightboxCaption"></p>
+          </figcaption>
+        </figure>
+        <button id="lightboxNext" class="lightbox-nav lightbox-next" type="button" aria-label="Next photo">&rsaquo;</button>
+      </div>
+    </dialog>
+
+    <!-- Accessible Gift Surprise Dialog -->
+    <dialog id="giftDialog" class="luxury-dialog gift-dialog" aria-label="Unwrapped gift surprise">
+      <button class="dialog-close" data-close-dialog="giftDialog" aria-label="Close gift">&times;</button>
+      <div id="giftDialogContent" class="gift-dialog-content"></div>
+    </dialog>
+  </div>
+
+  <!-- Data scripts (local, zero server CORS errors) -->
+  <script src="data/opening-data.js"></script>
+  <script src="data/memories.js"></script>
+
+  <!-- STRICTLY PROTECTED OPENING SCREEN -->
+  <script src="opening.js"></script>
+
+  <!-- LUXURY CHRISTMAS WONDERLAND (Bootstrapped ONLY after Enter click) -->
+  <script src="interactive.js"></script>
+  <script src="santa.js"></script>
+  <script src="vfx.js"></script>
+  <script src="christmas.js"></script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+/* ============================================================================
+   CINEMA VFX LAYER — OBSIDIAN & CHAMPAGNE-GOLD HOLIDAY EXPERIENCE
+   Aurora borealis ribbons · Particle constellation · Bokeh orbs ·
+   Click shockwave rings · Subtle 35mm cinema grain · Transition bloom
+   Strictly inside `.wonderland` (never shown on the black opening screen).
+   ============================================================================ */
+
+/* Full-screen volumetric aurora + constellation + comet canvas */
+.vfx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.92;
+}
+
+/* Out-of-focus cinematic golden & crimson bokeh orbs */
+.vfx-bokeh-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+}
+
+.bokeh-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(28px);
+  opacity: var(--op, 0.14);
+  background: radial-gradient(circle, var(--col, rgba(240, 217, 155, 0.65)), transparent 70%);
+  animation: bokehDrift var(--dur, 18s) ease-in-out var(--delay, 0s) infinite alternate;
+  will-change: transform;
+}
+
+@keyframes bokehDrift {
+  0% { transform: translate3d(0, 0, 0) scale(0.92); }
+  50% { transform: translate3d(var(--dx, 36px), var(--dy, -28px), 0) scale(1.12); }
+  100% { transform: translate3d(calc(var(--dx, 36px) * -0.6), calc(var(--dy, -28px) * 0.7), 0) scale(0.96); }
+}
+
+/* Subtle 35mm luxury film grain + soft cinema vignette */
+.vfx-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 24;
+  background:
+    radial-gradient(ellipse 85% 78% at 50% 45%, transparent 56%, rgba(0, 0, 0, 0.48) 100%);
+}
+
+.vfx-grain {
+  position: fixed;
+  inset: -40%;
+  width: 180%;
+  height: 180%;
+  pointer-events: none;
+  z-index: 23;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grainShift 0.8s steps(3) infinite;
+}
+
+@keyframes grainShift {
+  0% { transform: translate(0, 0); }
+  33% { transform: translate(-2%, 1%); }
+  66% { transform: translate(1.5%, -1.5%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Expanding golden shockwave ring on click */
+.vfx-shockwave {
+  position: fixed;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.8px solid rgba(255, 240, 190, 0.9);
+  box-shadow:
+    0 0 22px rgba(214, 181, 109, 0.72),
+    inset 0 0 14px rgba(240, 217, 155, 0.45);
+  transform: translate(-50%, -50%) scale(0.4);
+  pointer-events: none;
+  z-index: 98;
+  animation: shockwaveExpand 760ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes shockwaveExpand {
+  0% {
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(8.8);
+    opacity: 0;
+  }
+}
+
+/* Supernova gold lens-flash overlay on entering the site */
+.vfx-enter-flash {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  background: radial-gradient(circle at 50% 62%, rgba(255, 244, 206, 0.88) 0%, rgba(214, 181, 109, 0.35) 30%, rgba(0, 0, 0, 0) 70%);
+  animation: enterSupernova 1250ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes enterSupernova {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  24% {
+    opacity: 0.95;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+/* Subtle metallic sheen sweeping periodically across key hero & CTA elements */
+.btn-gold {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-gold::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -65%;
+  width: 45%;
+  height: 200%;
+  transform: rotate(24deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  animation: goldSheen 4.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes goldSheen {
+  0%, 62% { left: -65%; }
+  100% { left: 135%; }
+}
+
+/* Animated gradient glow border pulse on heirloom frame */
+.heirloom-frame {
+  animation: frameGlowPulse 4.8s ease-in-out infinite alternate;
+}
+
+@keyframes frameGlowPulse {
+  0% {
+    box-shadow:
+      0 28px 70px rgba(0, 0, 0, 0.68),
+      inset 0 0 0 5px rgba(8, 10, 16, 0.85),
+      inset 0 0 0 6px rgba(214, 181, 109, 0.45),
+      0 0 26px rgba(214, 181, 109, 0.16);
+  }
+  100% {
+    box-shadow:
+      0 28px 70px rgba(0, 0, 0, 0.68),
+      inset 0 0 0 5px rgba(8, 10, 16, 0.85),
+      inset 0 0 0 6px rgba(240, 217, 155, 0.72),
+      0 0 56px rgba(214, 181, 109, 0.36);
+  }
+}
+
+/* Respect reduced motion */
+.wonderland.reduced-motion .vfx-canvas,
+.wonderland.reduced-motion .vfx-grain,
+.wonderland.reduced-motion .bokeh-orb,
+.wonderland.reduced-motion .btn-gold::after,
+.wonderland.reduced-motion .heirloom-frame {
+  animation: none !important;
+}
+
+.wonderland.reduced-motion .vfx-grain {
+  opacity: 0;
+}
+
+/* ============================================================================
+   HOLLYWOOD CINEMA VFX UPGRADE
+   God Rays · Volumetric Mist · Specular Foil Card Lighting · Star Glints
+   ============================================================================ */
+
+/* Volumetric diagonal god rays sweeping gently from the midnight sky */
+.vfx-god-rays {
+  position: fixed;
+  inset: -20vh -20vw;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.42;
+  background:
+    repeating-linear-gradient(
+      118deg,
+      transparent 0%,
+      transparent 9%,
+      rgba(240, 217, 155, 0.045) 11%,
+      rgba(255, 244, 212, 0.07) 13%,
+      transparent 16%,
+      transparent 28%
+    );
+  mask-image: radial-gradient(ellipse 85% 60% at 62% 0%, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 60% at 62% 0%, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 78%);
+  animation: godRaySweep 18s ease-in-out infinite alternate;
+  transform-origin: 60% 0%;
+}
+
+@keyframes godRaySweep {
+  0% { transform: rotate(-5deg) scale(1); opacity: 0.34; }
+  50% { transform: rotate(2deg) scale(1.06); opacity: 0.52; }
+  100% { transform: rotate(7deg) scale(1.02); opacity: 0.36; }
+}
+
+/* Soft drifting winter frost mist along bottom horizon */
+.vfx-mist-layer {
+  position: fixed;
+  left: -15%;
+  right: -15%;
+  bottom: -6vh;
+  height: 28vh;
+  pointer-events: none;
+  z-index: 4;
+  background:
+    radial-gradient(ellipse 46% 70% at 22% 90%, rgba(214, 224, 236, 0.09), transparent 72%),
+    radial-gradient(ellipse 48% 65% at 68% 95%, rgba(240, 217, 155, 0.08), transparent 70%),
+    linear-gradient(0deg, rgba(8, 10, 16, 0.42), transparent);
+  filter: blur(22px);
+  animation: mistDrift 22s ease-in-out infinite alternate;
+}
+
+@keyframes mistDrift {
+  0% { transform: translateX(-3%) scaleY(1); }
+  100% { transform: translateX(3%) scaleY(1.12); }
+}
+
+/* Mouse-reactive specular champagne-gold foil spotlight on feature cards */
+.vfx-specular-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.vfx-specular-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    360px circle at var(--spec-x, 50%) var(--spec-y, 50%),
+    rgba(255, 244, 206, 0.14),
+    rgba(214, 181, 109, 0.06) 36%,
+    transparent 70%
+  );
+  transition: opacity 0.35s ease;
+}
+
+.vfx-specular-card:hover::before {
+  opacity: 1;
+}
+
+.wonderland.reduced-motion .vfx-god-rays,
+.wonderland.reduced-motion .vfx-mist-layer {
+  animation: none !important;
+}
+
+.wonderland.reduced-motion .vfx-god-rays {
+  opacity: 0.2;
+}

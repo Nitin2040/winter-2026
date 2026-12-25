@@ -1,0 +1,331 @@
+/* ============================================================================
+   DYNAMIC SANTA, REINDEER & SLEIGH — LUMINOUS CHAMPAGNE-GOLD NIGHT FLIGHT
+   Plus shooting stars & rising golden firefly embers.
+   Strictly inside `.wonderland` (never shown on the black opening screen).
+   ============================================================================ */
+
+.santa-sky-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 22;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.santa-flight-rig {
+  position: absolute;
+  top: 11vh;
+  left: 0;
+  width: clamp(340px, 40vw, 540px);
+  pointer-events: auto;
+  cursor: pointer;
+  transform: translate3d(-110%, 0, 0);
+  filter:
+    drop-shadow(0 6px 24px rgba(0, 0, 0, 0.72))
+    drop-shadow(0 0 22px rgba(240, 217, 155, 0.48));
+  will-change: transform;
+  /* Negative delay puts Santa + all 4 reindeer visibly crossing on entry! */
+  animation: santaGlide 24s linear -4.5s infinite;
+}
+
+.santa-bob {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: santaBob 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes santaGlide {
+  0% {
+    transform: translate3d(-108%, 18px, 0) rotate(-3deg) scale(0.94);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  30% {
+    transform: translate3d(24vw, -18px, 0) rotate(-1deg) scale(1);
+  }
+  58% {
+    transform: translate3d(54vw, 12px, 0) rotate(1.8deg) scale(0.98);
+  }
+  84% {
+    transform: translate3d(84vw, -16px, 0) rotate(-1.5deg) scale(0.94);
+    opacity: 1;
+  }
+  96% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(114vw, -30px, 0) rotate(-3deg) scale(0.9);
+    opacity: 0;
+  }
+}
+
+@keyframes santaBob {
+  0% { transform: translateY(0px) rotate(-0.8deg); }
+  100% { transform: translateY(-8px) rotate(1deg); }
+}
+
+/* Reindeer gallop — transform-box: fill-box ensures crisp pivoting on SVG limbs! */
+.deer-front-legs,
+.deer-back-legs,
+.deer-group-1,
+.deer-group-2,
+.deer-group-3,
+.deer-group-4,
+.santa-scarf,
+.rudolph-nose-glow {
+  transform-box: fill-box;
+}
+
+.deer-front-legs {
+  transform-origin: 20% 0%;
+  animation: gallopFront 0.52s ease-in-out infinite alternate;
+}
+
+.deer-back-legs {
+  transform-origin: 80% 0%;
+  animation: gallopBack 0.52s ease-in-out infinite alternate;
+}
+
+.deer-group-1 { animation: deerBounce 0.52s ease-in-out infinite alternate; }
+.deer-group-2 { animation: deerBounce 0.52s ease-in-out 0.13s infinite alternate; }
+.deer-group-3 { animation: deerBounce 0.52s ease-in-out 0.26s infinite alternate; }
+.deer-group-4 { animation: deerBounce 0.52s ease-in-out 0.39s infinite alternate; }
+
+@keyframes gallopFront {
+  0% { transform: rotate(-16deg); }
+  100% { transform: rotate(15deg); }
+}
+
+@keyframes gallopBack {
+  0% { transform: rotate(16deg); }
+  100% { transform: rotate(-15deg); }
+}
+
+@keyframes deerBounce {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-4px); }
+}
+
+.santa-scarf {
+  transform-origin: right center;
+  animation: scarfFlutter 0.65s ease-in-out infinite alternate;
+}
+
+@keyframes scarfFlutter {
+  0% { transform: scaleX(1) skewY(0deg); }
+  100% { transform: scaleX(1.1) skewY(-6deg); }
+}
+
+.rudolph-nose-glow {
+  transform-origin: center center;
+  animation: nosePulse 0.95s ease-in-out infinite alternate;
+}
+
+@keyframes nosePulse {
+  0% { opacity: 0.58; transform: scale(0.82); }
+  100% { opacity: 1; transform: scale(1.28); }
+}
+
+/* Trailing stardust ribbon sparks */
+.sleigh-dust-particle {
+  position: fixed;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFF9E0, #E8C97A);
+  box-shadow: 0 0 12px rgba(240, 217, 155, 0.95);
+  pointer-events: none;
+  z-index: 21;
+  animation: sleighDustFade 1.4s ease-out forwards;
+}
+
+@keyframes sleighDustFade {
+  0% {
+    transform: translate(-50%, -50%) scale(1.15);
+    opacity: 0.96;
+  }
+  100% {
+    transform: translate(calc(-50% - 34px), calc(-50% + 26px)) scale(0.12);
+    opacity: 0;
+  }
+}
+
+/* Dynamic Shooting Stars streaking across the night sky */
+.shooting-star {
+  position: fixed;
+  width: 140px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 248, 224, 0), rgba(240, 217, 155, 0.7), #FFFFFF);
+  box-shadow: 0 0 12px rgba(255, 244, 210, 0.85);
+  pointer-events: none;
+  z-index: 18;
+  opacity: 0;
+  transform-origin: right center;
+  animation: shootAcross 1.35s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+@keyframes shootAcross {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(24deg) scaleX(0.35);
+    opacity: 0;
+  }
+  14% {
+    opacity: 1;
+    transform: translate3d(40px, 18px, 0) rotate(24deg) scaleX(1);
+  }
+  100% {
+    transform: translate3d(380px, 170px, 0) rotate(24deg) scaleX(0.25);
+    opacity: 0;
+  }
+}
+
+/* Rising luminous golden fireflies / warm embers */
+.golden-ember {
+  position: fixed;
+  bottom: -14px;
+  width: var(--sz, 4px);
+  height: var(--sz, 4px);
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFF8DC, #D6B56D 60%, transparent 100%);
+  box-shadow: 0 0 12px 2px rgba(240, 217, 155, 0.72);
+  pointer-events: none;
+  z-index: 19;
+  animation: emberFloat var(--dur, 12s) ease-in-out forwards;
+}
+
+@keyframes emberFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.7);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate3d(var(--drift, 28px), -50vh, 0) scale(1.1);
+    opacity: 0.55;
+  }
+  88% {
+    opacity: 0.28;
+  }
+  100% {
+    transform: translate3d(calc(var(--drift, 28px) * -0.5), -106vh, 0) scale(0.45);
+    opacity: 0;
+  }
+}
+
+/* Floating dropped gift parcel from Santa */
+.dropped-gift {
+  position: fixed;
+  z-index: 68;
+  width: 48px;
+  height: 60px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  animation: parachuteDrop 7.5s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.6));
+}
+
+@keyframes parachuteDrop {
+  0% { transform: translate(-50%, 0) rotate(-6deg); opacity: 1; }
+  30% { transform: translate(calc(-50% + 18px), 24vh) rotate(6deg); }
+  65% { transform: translate(calc(-50% - 14px), 52vh) rotate(-5deg); }
+  88% { transform: translate(calc(-50% + 8px), 68vh) rotate(3deg); opacity: 1; }
+  100% { transform: translate(-50%, 72vh) rotate(0deg); opacity: 0; }
+}
+
+/* Minimal Summon Santa button */
+.santa-dock {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 70;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.santa-summon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(28, 28, 38, 0.92), rgba(12, 12, 18, 0.96));
+  border: 1px solid var(--gold);
+  color: var(--gold-bright);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.62), 0 0 22px rgba(214, 181, 109, 0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.santa-summon-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.7), 0 0 32px rgba(240, 217, 155, 0.48);
+}
+
+.santa-flight-rig::after {
+  content: "Tap for a surprise gift ✦";
+  position: absolute;
+  left: 20%;
+  bottom: -16px;
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(240, 217, 155, 0.88);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.santa-flight-rig:hover::after {
+  opacity: 1;
+}
+
+.wonderland.reduced-motion .santa-flight-rig,
+.wonderland.reduced-motion .santa-bob,
+.wonderland.reduced-motion .deer-front-legs,
+.wonderland.reduced-motion .deer-back-legs,
+.wonderland.reduced-motion .deer-group-1,
+.wonderland.reduced-motion .deer-group-2,
+.wonderland.reduced-motion .deer-group-3,
+.wonderland.reduced-motion .deer-group-4,
+.wonderland.reduced-motion .santa-scarf,
+.wonderland.reduced-motion .rudolph-nose-glow {
+  animation: none !important;
+}
+
+.wonderland.reduced-motion .santa-flight-rig {
+  transform: translate3d(38vw, 0, 0);
+  opacity: 0.95;
+}
+
+@media (max-width: 720px) {
+  .santa-flight-rig {
+    top: 15vh;
+    width: 280px;
+  }
+
+  .santa-dock {
+    bottom: 12px;
+    right: 12px;
+  }
+
+  .santa-summon-btn {
+    padding: 9px 14px;
+    font-size: 0.68rem;
+  }
+}

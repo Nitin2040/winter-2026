@@ -1,0 +1,443 @@
+/* ============================================================================
+   TOP 3 PLAY-WITH-IT INTERACTIVE EXPERIENCES
+   1. Clickable Christmas Village Map
+   2. Shakeable Glass Snow Globe
+   3. Scratch-Off Champagne-Gold Foil Cards
+   ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+   1. INTERACTIVE CHRISTMAS VILLAGE MAP
+   ---------------------------------------------------------------------------- */
+.village-map-section {
+  background: radial-gradient(ellipse 80% 50% at 50% 45%, rgba(114, 47, 55, 0.28), transparent 72%);
+}
+
+.village-map-stage {
+  position: relative;
+  max-width: 1060px;
+  margin: 0 auto;
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1.5px solid var(--gold-soft);
+  background: linear-gradient(180deg, #06080E 0%, #0D111A 52%, #141822 78%, #07090F 100%);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.56), 0 0 44px rgba(214, 181, 109, 0.14);
+}
+
+.village-map-sky {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 8.2;
+  min-height: 320px;
+}
+
+.village-map-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.village-landmark {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: rgba(8, 10, 16, 0.72);
+  border: 1px solid rgba(214, 181, 109, 0.58);
+  color: var(--snow);
+  border-radius: 999px;
+  padding: 8px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 22px rgba(214, 181, 109, 0.22);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.3s ease;
+  white-space: nowrap;
+  z-index: 4;
+}
+
+.landmark-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFF7D6, #D6B56D);
+  box-shadow: 0 0 12px 2px rgba(240, 217, 155, 0.85);
+  animation: pulseBeacon 2.4s ease-in-out infinite;
+}
+
+.landmark-name {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+  color: var(--gold-bright);
+}
+
+.village-landmark:hover,
+.village-landmark.is-active {
+  transform: translate(-50%, -58%) scale(1.08);
+  background: rgba(21, 24, 34, 0.94);
+  border-color: var(--gold-bright);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 32px rgba(240, 217, 155, 0.45);
+}
+
+@keyframes pulseBeacon {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.38); opacity: 1; }
+}
+
+.village-info-bar {
+  padding: 20px 26px;
+  background: rgba(6, 8, 13, 0.92);
+  border-top: 1px solid var(--gold-hair);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.village-info-copy {
+  max-width: 640px;
+}
+
+.village-info-tag {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.village-info-title {
+  margin: 4px 0 4px;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  color: var(--snow);
+}
+
+.village-info-desc {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  color: rgba(237, 225, 206, 0.84);
+}
+
+/* ----------------------------------------------------------------------------
+   2. INTERACTIVE SHAKEABLE SNOW GLOBE
+   ---------------------------------------------------------------------------- */
+.playlab-section {
+  background:
+    radial-gradient(ellipse 68% 48% at 24% 48%, rgba(214, 181, 109, 0.1), transparent 72%),
+    radial-gradient(ellipse 68% 48% at 76% 52%, rgba(114, 47, 55, 0.14), transparent 72%);
+}
+
+.snowglobe-layout {
+  display: grid;
+  grid-template-columns: minmax(290px, 0.95fr) minmax(300px, 1.05fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+  max-width: 980px;
+  margin: 0 auto 88px;
+}
+
+.globe-assembly {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.globe-assembly:active {
+  cursor: grabbing;
+}
+
+.globe-assembly.is-shaking {
+  animation: globeShake 0.72s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes globeShake {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  12% { transform: translateX(-14px) rotate(-6deg); }
+  26% { transform: translateX(14px) rotate(6deg); }
+  40% { transform: translateX(-11px) rotate(-4.5deg); }
+  56% { transform: translateX(10px) rotate(4deg); }
+  72% { transform: translateX(-6px) rotate(-2deg); }
+  86% { transform: translateX(5px) rotate(1.5deg); }
+}
+
+.globe-sphere {
+  position: relative;
+  width: min(330px, 82vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid rgba(240, 217, 155, 0.52);
+  background: radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.22), #121621 55%, #05070C 100%);
+  box-shadow:
+    0 28px 64px rgba(0, 0, 0, 0.62),
+    inset 0 0 42px rgba(247, 245, 240, 0.2),
+    inset -18px -22px 46px rgba(0, 0, 0, 0.45),
+    0 0 48px rgba(214, 181, 109, 0.2);
+}
+
+.globe-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  filter: brightness(0.92) contrast(1.03);
+  transition: opacity 0.65s ease, filter 0.65s ease;
+}
+
+.globe-sphere.is-swirling .globe-photo {
+  filter: blur(5px) brightness(0.76);
+  opacity: 0.72;
+}
+
+.globe-snow-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.globe-glass-shine {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 4;
+  background:
+    radial-gradient(ellipse 36% 24% at 28% 20%, rgba(255, 255, 255, 0.48), transparent 72%),
+    radial-gradient(ellipse 18% 10% at 20% 34%, rgba(255, 255, 255, 0.28), transparent 75%),
+    radial-gradient(circle at 72% 84%, rgba(214, 181, 109, 0.22), transparent 55%);
+}
+
+.globe-base-pedestal {
+  position: relative;
+  z-index: 5;
+  width: min(236px, 60vw);
+  height: 54px;
+  margin-top: -22px;
+  border-radius: 10px 10px 22px 22px;
+  background: linear-gradient(180deg, #E8CD88 0%, #B89042 18%, #5B3829 36%, #331D15 100%);
+  border: 1px solid rgba(240, 217, 155, 0.48);
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.65);
+  display: grid;
+  place-items: center;
+}
+
+.globe-plaque {
+  padding: 5px 18px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #F4DF9F, #C9A150);
+  color: #1B120B;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.globe-story-card {
+  padding: clamp(24px, 3.5vw, 34px);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(155deg, rgba(21, 24, 34, 0.86), rgba(8, 10, 16, 0.96));
+  border: 1px solid var(--gold-soft);
+  box-shadow: var(--shadow-luxe);
+}
+
+.globe-memory-title {
+  margin: 12px 0 6px;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+  color: var(--snow);
+}
+
+.globe-memory-date {
+  margin: 0 0 14px;
+  font-size: 0.76rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.globe-memory-quote {
+  margin: 0 0 22px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border-left: 3px solid var(--gold);
+  background: rgba(237, 225, 206, 0.08);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.55;
+  color: var(--cream);
+}
+
+.globe-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.globe-hint {
+  margin: 14px 0 0;
+  font-size: 0.74rem;
+  color: rgba(200, 209, 213, 0.68);
+}
+
+/* ----------------------------------------------------------------------------
+   3. SCRATCH-OFF GOLDEN FOIL MEMORY CARDS
+   ---------------------------------------------------------------------------- */
+.scratch-block-header {
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto 30px;
+}
+
+.scratch-block-title {
+  margin: 8px 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3.2vw, 2.45rem);
+  background: linear-gradient(180deg, #FFFFFF 0%, #E8D3A4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.scratch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.scratch-card {
+  position: relative;
+  height: 290px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid var(--gold);
+  background: linear-gradient(155deg, rgba(21, 24, 34, 0.96), rgba(8, 10, 16, 0.98));
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.48);
+  user-select: none;
+}
+
+.scratch-underlay {
+  position: absolute;
+  inset: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.scratch-underlay img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  object-position: center 22%;
+  border-radius: 10px;
+  border: 1px solid var(--gold-soft);
+}
+
+.scratch-quote {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.08rem;
+  line-height: 1.48;
+  color: var(--snow);
+}
+
+.scratch-meta {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.scratch-underlay audio {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.scratch-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+  z-index: 3;
+  transition: opacity 0.65s ease;
+}
+
+.scratch-card.is-revealed .scratch-canvas {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scratch-pct-badge {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 4;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(8, 10, 16, 0.78);
+  border: 1px solid var(--gold-hair);
+  color: var(--gold-bright);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+}
+
+.scratch-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 26px;
+}
+
+@media (max-width: 920px) {
+  .snowglobe-layout {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .globe-actions {
+    justify-content: center;
+  }
+
+  .scratch-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .village-map-sky {
+    aspect-ratio: 4 / 3.4;
+    min-height: 310px;
+  }
+
+  .village-landmark {
+    padding: 6px 10px;
+    gap: 5px;
+  }
+
+  .landmark-name {
+    font-size: 0.72rem;
+  }
+}
