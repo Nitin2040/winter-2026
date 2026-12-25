@@ -4,7 +4,8 @@ with zero base64 bloat so photos, .opus voice notes, .mp4 videos, Santa,
 and all cinema VFX work identically on desktop and mobile phones.
 """
 import streamlit as st
-import streamlit.components.v1 as components
+
+SITE_URL = "/app/static/index.html"
 
 st.set_page_config(
     page_title="Christmas 2026",
@@ -68,10 +69,16 @@ st.markdown(
         opacity: 1;
       }
     </style>
-    <a class="fullscreen-open-link" href="./app/static/index.html" target="_self">Full Screen ↗</a>
+    <a class="fullscreen-open-link" href="/app/static/index.html" target="_self">Full Screen ↗</a>
     """,
     unsafe_allow_html=True,
 )
 
-# Render the full standalone site cleanly inside a full-viewport same-origin iframe
-components.iframe("./app/static/index.html", height=900, scrolling=True)
+# Render the full standalone site cleanly inside a full-viewport same-origin iframe.
+# st.iframe replaces the deprecated components.iframe; fall back for older Streamlit.
+if hasattr(st, "iframe"):
+    st.iframe(SITE_URL, height=900)
+else:
+    import streamlit.components.v1 as components
+
+    components.iframe(SITE_URL, height=900, scrolling=True)
